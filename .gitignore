@@ -1,0 +1,38 @@
+# Environment
+.env
+.env.*
+!.env.example
+
+# Backend
+backend/vendor/
+backend/.phpunit.cache
+backend/storage/
+backend/bootstrap/cache/
+backend/public/storage/
+
+# Docker environment
+.env
+!.env.example
+
+# Frontend
+web/node_modules/
+web/dist/
+web/.vite/
+
+# Mobile
+mobile/.gradle/
+mobile/build/
+mobile/local.properties
+mobile/.idea/
+
+# Docker data
+docker/postgres/data/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
