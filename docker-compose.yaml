@@ -1,0 +1,55 @@
+services:
+  nginx:
+    image: nginx:alpine
+    container_name: ap_parkir-nginx
+    ports:
+      - "8000:80"
+    volumes:
+      - ./backend:/var/www/html
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - php
+    networks:
+      - ap_parkir-network
+
+  php:
+    image: php:8.4-fpm
+    container_name: ap_parkir-php
+    volumes:
+      - ./backend:/var/www/html
+    networks:
+      - ap_parkir-network
+
+  postgres:
+    image: postgres:15-alpine
+    container_name: ap_parkir-postgres
+    environment:
+      POSTGRES_DB: ${DB_DATABASE:-ap_parkir_db}
+      POSTGRES_USER: ${DB_USERNAME:-postgresp}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-741258963}
+    ports:
+      - "${DB_PORT:-5433}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - ap_parkir-network
+
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: ap_parkir-pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_EMAIL:-admin@aparkir.com}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD:-admin123}
+    ports:
+      - "${PGADMIN_PORT:-5050}:80"
+    networks:
+      - ap_parkir-network
+    depends_on:
+      - postgres
+
+networks:
+  ap_parkir-network:
+    driver: bridge
+
+volumes:
+  postgres_data:
